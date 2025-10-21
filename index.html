@@ -3,19 +3,32 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Simple Pong</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>Canvas Boxing — Play vs CPU</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="container">
-    <h1>Simple Pong</h1>
-    <div class="scoreboard" id="scoreboard">
-      <div class="score">Player: <span id="playerScore">0</span></div>
-      <div class="score">Computer: <span id="computerScore">0</span></div>
+  <div id="ui">
+    <h1>Canvas Boxing</h1>
+    <p id="instructions">
+      Controls: Arrow keys to move. Space to punch. First to deplete opponent's health wins.
+    </p>
+    <div id="bars">
+      <div class="bar left">
+        <div class="label">You</div>
+        <div class="health" id="playerHealth"></div>
+      </div>
+      <div class="bar right">
+        <div class="label">CPU</div>
+        <div class="health" id="cpuHealth"></div>
+      </div>
     </div>
-    <canvas id="game" width="800" height="500"></canvas>
-    <p class="hint">Control left paddle with mouse or Up / Down arrow keys.</p>
+    <div id="overlay" class="hidden">
+      <div id="result"></div>
+      <button id="restartBtn">Play again</button>
+    </div>
   </div>
+
+  <canvas id="game"></canvas>
 
   <script src="script.js"></script>
 </body>
